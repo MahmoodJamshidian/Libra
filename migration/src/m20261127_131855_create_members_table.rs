@@ -1,4 +1,4 @@
-use sea_orm_migration::{prelude::*, schema::*};
+use sea_orm_migration::{prelude::*};
 
 pub struct Migration;
 
@@ -27,12 +27,6 @@ impl MigrationTrait for Migration {
                     .col(ColumnDef::new(Members::ExpireAt).string().null())
                     .col(ColumnDef::new(Members::CreatedAt).string().not_null())
                     .col(ColumnDef::new(Members::UpdatedAt).string().null())
-                    .col(
-                        ColumnDef::new(Members::Completed)
-                            .boolean()
-                            .not_null()
-                            .default(false),
-                    )
                     .to_owned(),
             )
             .await
@@ -58,5 +52,4 @@ enum Members {
     ExpireAt,
     CreatedAt,
     UpdatedAt,
-    Completed,
 }
