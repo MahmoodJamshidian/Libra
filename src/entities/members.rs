@@ -19,8 +19,6 @@ pub struct Model {
 
     pub created_at: DateTime<Utc>,
     pub updated_at: Option<DateTime<Utc>>,
-
-    pub completed: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
